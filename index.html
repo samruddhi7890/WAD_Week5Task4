@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Validate Form</title>
+    <script type="text/javascript">
+      function validateForm() {
+        var name = document.getElementById("Name").value;
+        var email = document.getElementById("email").value;
+        var password = document.getElementById("password").value;
+        var phone = document.getElementById("phoneNo").value;
+        if (name.length < 3) {
+          alert("Name must contain atleast 3 characters!");
+          return false;
+        }
+        var i;
+        for (i = 0; i < name.length; i++) {
+          var ch = name[i];
+          if (!(ch >= "A" && ch <= "Z") && !(ch >= "a" && ch <= "z")) {
+            alert("Name must contain only alphabets");
+            return false;
+          }
+        }
+        var atPos = email.indexOf("@");
+        var dotPos = email.lastIndexOf(".");
+
+        if (atPos < 1 || dotPos < atPos + 2 || dotPos + 2 >= email.length) {
+          alert("Enter a valid email address");
+          return false;
+        }
+        if (password.length < 8) {
+          alert("Password must be at least 8 characters long");
+          return false;
+        }
+
+        var hasUpper = false;
+        var hasLower = false;
+        var hasNumber = false;
+        var hasSpecial = false;
+
+        for (var i = 0; i < password.length; i++) {
+          var ch = password[i];
+
+          if (ch >= "A" && ch <= "Z") hasUpper = true;
+          else if (ch >= "a" && ch <= "z") hasLower = true;
+          else if (ch >= "0" && ch <= "9") hasNumber = true;
+          else hasSpecial = true;
+        }
+        if (!hasUpper || !hasLower || !hasNumber || !hasSpecial) {
+          alert(
+            "Password must contain uppercase, lowercase, number and special character"
+          );
+          return false;
+        }
+        if (phone.length != 10) {
+          alert("Phone number must be exactly 10 digits");
+          return false;
+        }
+
+        for (var i = 0; i < phone.length; i++) {
+          if (phone[i] < "0" || phone[i] > "9") {
+            alert("Phone number must contain only digits");
+            return false;
+          }
+        }
+
+        alert("Form submitted successfully!");
+        return true;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Form</h1>
+    <form onsubmit="validateForm();">
+      Name:
+      <input type="text" placeholder="Enter your name here" id="Name" /><br />
+      Email Id:
+      <input type="text" placeholder="Enter your email id here" id="email" />
+      <br />
+      Password:
+      <input
+        type="password"
+        placeholder="Enter your password"
+        id="password"
+      /><br />
+      Phone Number:
+      <input
+        type="text"
+        placeholder="Enter your phone number"
+        id="phoneNo"
+      /><br />
+      <input type="submit" value="Submit" />
+    </form>
+  </body>
+</html>
